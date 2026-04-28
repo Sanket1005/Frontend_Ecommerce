@@ -1,21 +1,36 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import API from "../api/axios";
 
 export default function Signup() {
+
+    const navigation = useNavigate();
   const [form, setForm] = useState({
     name: "",
     email: "",
-    password: ""
+    password: "",   
+    number:""
   });
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
-    console.log(form);
+
+try {
+  await API.post("/users/signup", form);
+
+    navigation("/")
+} catch (error) {
+    console.error("eerro",error.response)
+    alert(error.response?.data?.message);
+
+}
+
   };
+
 
   return (
     <div className="container">
@@ -24,6 +39,7 @@ export default function Signup() {
       <form onSubmit={handleSubmit}>
         <input name="name" placeholder="Name" onChange={handleChange} />
         <input name="email" placeholder="Email" onChange={handleChange} />
+        <input name="number" placeholder="Phone" onChange={handleChange} />
         <input type="password" name="password" placeholder="Password" onChange={handleChange} />
 
         <button>Signup</button>
